@@ -1,0 +1,1 @@
+[Доступно по ссылке](https://app.moqups.com/5q72Ib6Vcf/edit/page/ad64222d5)
