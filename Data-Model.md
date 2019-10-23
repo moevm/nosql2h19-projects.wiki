@@ -48,11 +48,11 @@
 
 Запрос на добавление новой задачи:
 
-<db.getCollection("Project").update ({"name" : "PaxPeer1"}, 
+`db.getCollection("Project").update ({"name" : "PaxPeer1"}, 
 {$push: {tasks: {"key": "t12745937","employee": DBRef("Employee", ObjectId ("5daf5117cab8f846d8ec2223")),
 	    "name": "Интеграция переходов между слайдами блока Our opportunities",
 	    "date_of_control":"2019-10-18T00:00:00.000Z",
-	    "status": "Выполнено в срок"}}})> 
+	    "status": "Выполнено в срок"}}})`
 
 ## Модель данных SQL
 ### Графическое представление
