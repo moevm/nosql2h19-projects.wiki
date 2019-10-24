@@ -1,7 +1,7 @@
 ## Модель данных NoSQL
 ### Графическое представление
 
-https://github.com/moevm/nosql2h19-projects/blob/master/docs/NoSQL.JPG?raw=true
+![](https://github.com/moevm/nosql2h19-projects/blob/master/docs/NoSQL.JPG?raw=true)
 
 ### Описание назначений коллекций, типов данных и сущностей
 В качестве СУБД используется MongoDB, в которой содержится две коллекции: employee, хранящая данные о работниках и project, содержащая сведения о проектах, его участниках, их ролях и задачах. 
@@ -59,7 +59,7 @@ https://github.com/moevm/nosql2h19-projects/blob/master/docs/NoSQL.JPG?raw=true
 ## Модель данных SQL
 ### Графическое представление
 
-https://github.com/moevm/nosql2h19-projects/blob/master/docs/SQL.JPG?raw=true
+![](https://github.com/moevm/nosql2h19-projects/blob/master/docs/SQL.JPG?raw=true)
 
 ### Описание назначений коллекций, типов данных и сущностей
 В качестве реляционной СУБД использована MySQL, в которой создано 4 таблицы: employee, хранящая данные о работниках; project, содержащая сведения о проектах; role, включающая в себя данные о ролях сотрудников в проектах; task - хранящая данные о задачах.
