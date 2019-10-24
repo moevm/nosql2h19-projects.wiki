@@ -56,6 +56,8 @@
 	    "date_of_control":"2019-10-18T00:00:00.000Z",
 	    "status": "Выполнено в срок"}}})`
 
+Запрос на вывод 5 ФИО лучших сотрудников с количеством выполненных в срок задач. Под лучшим подразумевается работник, решивший наибольшее количество задач в срок.
+
 ## Модель данных SQL
 ### Графическое представление
 
@@ -116,3 +118,11 @@
 
 `INSERT INTO `task` VALUES ('t12745937', 3, 10, 'Интеграция переходов между слайдами блока \"Our opportunities\" ', '2019-10-18', 'Выполнено в срок');`
 
+Запрос на вывод 5 ФИО лучших сотрудников с количеством выполненных в срок задач. Под лучшим подразумевается работник, решивший наибольшее количество задач в срок.
+
+`SELECT projects_db.employee.fio, COUNT(projects_db.task.key) AS count FROM projects_db.task 
+INNER JOIN projects_db.employee ON projects_db.employee.id = projects_db.task.employee_id
+WHERE status = 'Выполнено в срок'
+GROUP BY employee_id
+ORDER BY count DESC
+LIMIT 5;`
