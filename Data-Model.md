@@ -26,19 +26,19 @@
 
 * **tags** - теги. Тип - string. V = 2b*50 = 100b
 
-* **participants** - участники проекта. Тип - array. Содержит массив документов с полями:
+* **participants** - участники проекта. Тип - array. Содержит массив объектов с полями:
 
   a. **employee** - участник. Тип - DBRef.
 
   b. **role** - роль работника в данном проекте. Тип - string. V = 2b*18 = 36b
 
-* **tasks** - задачи проекта. Тип - array. Содержит массив документов с полями: 
+* **tasks** - задачи проекта. Тип - array. Содержит массив объектов с полями: 
 
   a. **key** - уникальный идентификатор задачи. Тип - string. V = 2b*9 = 18b
 
   b. **employee** - работник, которому была назначена задача. Тип - DBRef.
 
-  c. **name** - название задачи. Тип - string. V = 2b*100 = 200b
+  c. **name** - название задачи. Тип  - string. V = 2b*100 = 200b
 
   d. **date_of_control** - дата контроля. Тип - date. V = 8b
 
@@ -56,7 +56,12 @@
 	    "date_of_control":"2019-10-18T00:00:00.000Z",
 	    "status": "Выполнено в срок"}}})`
 
-2. Запрос на вывод 5 ФИО лучших сотрудников с количеством выполненных в срок задач. Под лучшим подразумевается работник, решивший наибольшее количество задач в срок:
+2. Список задач определенного сотрудника:
+
+`db.Employee.find({fio:"Грушевская Влада Леонидовна"}, {_id:1})
+ db.Project.aggregate({$unwind:"$tasks"}, 
+		     {$match:{"tasks.employee.$id":ObjectId("5daf537acab8f846d8ec2232")}}, 
+		     {$project:{"tasks.key":1, "tasks.name":1, _id:0 }})`
 
 ## Модель данных SQL
 ### Графическое представление
@@ -118,11 +123,8 @@
 
 `INSERT INTO `task` VALUES ('t12745937', 3, 10, 'Интеграция переходов между слайдами блока \"Our opportunities\" ', '2019-10-18', 'Выполнено в срок');`
 
-2. Запрос на вывод 5 ФИО лучших сотрудников с количеством выполненных в срок задач. Под лучшим подразумевается работник, решивший наибольшее количество задач в срок:
+2. Список задач определенного сотрудника
 
-`SELECT projects_db.employee.fio, COUNT(projects_db.task.key) AS count FROM projects_db.task 
+`SELECT projects_db.task.key,projects_db.task.name FROM projects_db.task 
 INNER JOIN projects_db.employee ON projects_db.employee.id = projects_db.task.employee_id
-WHERE status = 'Выполнено в срок'
-GROUP BY employee_id
-ORDER BY count DESC
-LIMIT 5;`
+WHERE fio = 'Грушевская Влада Леонидовна';`
