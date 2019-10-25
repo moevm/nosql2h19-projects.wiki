@@ -121,7 +121,7 @@
 
 `INSERT INTO `task` VALUES ('t12745937', 3, 10, 'Интеграция переходов между слайдами блока \"Our opportunities\" ', '2019-10-18', 'Выполнено в срок');`
 
-2. Список задач определенного сотрудника
+2. Список задач определенного сотрудника:
 
 `SELECT projects_db.task.key,projects_db.task.name FROM projects_db.task 
 INNER JOIN projects_db.employee ON projects_db.employee.id = projects_db.task.employee_id
